@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FutureTech Learner Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <!-- Navigation Bar -->
+    <nav class="dashboard-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">FT</span>
+                <span class="logo-text">FutureTech College</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active">Dashboard</a>
+                <a href="#" class="nav-link">My Courses</a>
+                <a href="#" class="nav-link">Results</a>
+                <a href="#" class="nav-link">Calendar</a>
+                <a href="#" class="nav-link">Support</a>
+            </div>
+            <div class="nav-user">
+                <div class="user-dropdown">
+                    <span class="user-avatar">{{ full_name[0] }}{{ full_name.split()[-1][0] if full_name.split()|length > 1 else '' }}</span>
+                    <span class="user-name">{{ full_name.split()[0] }}</span>
+                    <span class="dropdown-arrow">▼</span>
+                    <div class="dropdown-menu">
+                        <a href="{{ url_for('profile') }}">My Profile</a>
+                        <a href="#">Settings</a>
+                        <a href="{{ url_for('logout') }}">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="dashboard-container">
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+            <div class="welcome-text">
+                <h1>Welcome back, {{ full_name.split()[0] }}! 👋</h1>
+                <p>Student #: {{ student_number }} | Programme: {{ programme }}</p>
+            </div>
+            <div class="date-badge">
+                <span class="date-day">{{ datetime.now().day }}</span>
+                <span class="date-month">{{ datetime.now().strftime('%B') }}</span>
+                <span class="date-year">{{ datetime.now().year }}</span>
+            </div>
+        </div>
+        
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div class="stat-info">
+                    <h3>Current Courses</h3>
+                    <p class="stat-value">{{ course_count }}</p>
+                    <span class="stat-change">Active this semester</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <h3>Current GPA</h3>
+                    <p class="stat-value">{{ gpa }}</p>
+                    <span class="stat-change">/ 4.0</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <h3>Credits Earned</h3>
+                    <p class="stat-value">{{ credits_earned }}</p>
+                    <span class="stat-change">of {{ total_credits }} total</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-info">
+                    <h3>Attendance Rate</h3>
+                    <p class="stat-value">{{ attendance_rate }}%</p>
+                    <span class="stat-change">⬆ 5% from last month</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content Grid -->
+        <div class="dashboard-grid">
+            <!-- Current Courses Section -->
+            <div class="card courses-card">
+                <div class="card-header">
+                    <h2>📚 Current Courses</h2>
+                    <a href="#" class="view-all">View All →</a>
+                </div>
+                <div class="card-body">
+                    <div class="course-list">
+                        {% for course in enrolled_courses %}
+                        <div class="course-item">
+                            <div class="course-code">{{ course.course_code }}</div>
+                            <div class="course-info">
+                                <h4>{{ course.course_name }}</h4>
+                                <p>{{ course.lecturer }} • {{ course.schedule }}</p>
+                            </div>
+                            <div class="course-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: {% if loop.index == 1 %}75{% elif loop.index == 2 %}60{% elif loop.index == 3 %}45{% elif loop.index == 4 %}30{% else %}50{% endif %}%"></div>
+                                </div>
+                                <span>{% if loop.index == 1 %}75{% elif loop.index == 2 %}60{% elif loop.index == 3 %}45{% elif loop.index == 4 %}30{% else %}50{% endif %}%</span>
+                            </div>
+                        </div>
+                        {% else %}
+                        <p>No courses enrolled yet.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Upcoming Deadlines -->
+            <div class="card deadlines-card">
+                <div class="card-header">
+                    <h2>⏰ Upcoming Deadlines</h2>
+                    <a href="#" class="view-all">Calendar →</a>
+                </div>
+                <div class="card-body">
+                    <div class="deadline-list">
+                        {% for deadline in deadlines %}
+                        <div class="deadline-item {% if deadline.urgent %}urgent{% endif %}">
+                            <div class="deadline-date">{{ deadline.date }}</div>
+                            <div class="deadline-info">
+                                <h4>{{ deadline.title }}</h4>
+                                <p>Due in {% if deadline.urgent %}2{% elif loop.index == 2 %}7{% elif loop.index == 3 %}12{% else %}10{% endif %} days • Weight: {{ deadline.weight }}</p>
+                            </div>
+                            {% if deadline.urgent %}
+                            <span class="deadline-badge">Urgent</span>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Results -->
+            <div class="card results-card">
+                <div class="card-header">
+                    <h2>📊 Recent Results</h2>
+                    <a href="#" class="view-all">All Results →</a>
+                </div>
+                <div class="card-body">
+                    <div class="results-list">
+                        {% for result in results %}
+                        <div class="result-item">
+                            <div class="result-course">{{ result.course }}</div>
+                            <div class="result-score {% if result.score >= 75 %}high{% elif result.score >= 60 %}medium{% else %}low{% endif %}">{{ result.score }}%</div>
+                            <div class="result-grade">{{ result.grade }}</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="card actions-card">
+                <div class="card-header">
+                    <h2>⚡ Quick Actions</h2>
+                </div>
+                <div class="card-body">
+                    <div class="actions-grid">
+                        <a href="#" class="action-btn">
+                            <span class="action-icon">📝</span>
+                            <span>Register for Courses</span>
+                        </a>
+                        <a href="{{ url_for('profile') }}" class="action-btn">
+                            <span class="action-icon">👤</span>
+                            <span>Update Profile</span>
+                        </a>
+                        <a href="#" class="action-btn">
+                            <span class="action-icon">💰</span>
+                            <span>View Fees</span>
+                        </a>
+                        <a href="#" class="action-btn">
+                            <span class="action-icon">📄</span>
+                            <span>Download Transcript</span>
+                        </a>
+                        <a href="#" class="action-btn">
+                            <span class="action-icon">📖</span>
+                            <span>Study Resources</span>
+                        </a>
+                        <a href="#" class="action-btn">
+                            <span class="action-icon">💬</span>
+                            <span>Contact Support</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Announcements -->
+            <div class="card announcements-card">
+                <div class="card-header">
+                    <h2>📢 Announcements</h2>
+                    <a href="#" class="view-all">All →</a>
+                </div>
+                <div class="card-body">
+                    <div class="announcement-list">
+                        {% for announcement in announcements %}
+                        <div class="announcement-item">
+                            <div class="announcement-title">{{ announcement.title }}</div>
+                            <p>{{ announcement.message }}</p>
+                            <span class="announcement-date">{{ announcement.time }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="dashboard-footer">
+        <p>&copy; 2026 FutureTech College of Higher Education. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">POPIA Compliance</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Support</a>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Bytecode files
+__pycache__/
+*.py[cod]
+
+# Local SQLite / database files
+*.db
+instance/
+
+# Logs
+*.log
+
+# Environment files
+.env
+
+# VS Code settings
+.vscode/

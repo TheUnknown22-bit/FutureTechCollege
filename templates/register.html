@@ -1,0 +1,280 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureTech College - Learner Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="register-page">
+    <div class="register-container">
+        <div class="register-header">
+            <div class="logo-small">
+                <span class="logo-icon">FT</span>
+                <h2>FutureTech College</h2>
+            </div>
+            <a href="{{ url_for('login') }}" class="back-link">← Back to Login</a>
+        </div>
+        
+        <div class="register-card">
+            <div class="register-title">
+                <h1>Learner Registration</h1>
+                <p>Please complete all fields to create your account</p>
+            </div>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            <form action="{{ url_for('register') }}" method="POST" class="register-form" id="registrationForm">
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <span class="section-icon">📋</span>
+                        Personal Information
+                    </h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" name="full_name" value="{{ form_data.get('full_name', '') }}" placeholder="e.g., Thabo Mbeki" required>
+                        </div>
+                        <div class="form-group">
+                            <label>South African ID Number *</label>
+                            <input type="text" name="id_number" value="{{ form_data.get('id_number', '') }}" placeholder="e.g., 9001015081080" maxlength="13" required>
+                            <small class="field-hint">13-digit SA ID number</small>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date of Birth *</label>
+                            <input type="date" name="dob" value="{{ form_data.get('date_of_birth', '') }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Gender *</label>
+                            <select name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="Male" {% if form_data.get('gender') == 'Male' %}selected{% endif %}>Male</option>
+                                <option value="Female" {% if form_data.get('gender') == 'Female' %}selected{% endif %}>Female</option>
+                                <option value="Other" {% if form_data.get('gender') == 'Other' %}selected{% endif %}>Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email Address *</label>
+                            <input type="email" name="email" value="{{ form_data.get('email', '') }}" placeholder="student@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Contact Number *</label>
+                            <input type="tel" name="phone" value="{{ form_data.get('phone', '') }}" placeholder="e.g., 0821234567" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Alternative Contact Number</label>
+                        <input type="tel" name="alt_phone" value="{{ form_data.get('alternative_phone', '') }}" placeholder="Optional">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Physical Address *</label>
+                        <textarea name="address" rows="2" placeholder="Street address, suburb, city" required>{{ form_data.get('address', '') }}</textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>City *</label>
+                            <input type="text" name="city" value="{{ form_data.get('city', '') }}" placeholder="e.g., Johannesburg" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Postal Code</label>
+                            <input type="text" name="postal_code" value="{{ form_data.get('postal_code', '') }}" placeholder="e.g., 2001">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Emergency Contact Name</label>
+                            <input type="text" name="emergency_name" value="{{ form_data.get('emergency_contact_name', '') }}" placeholder="Full name">
+                        </div>
+                        <div class="form-group">
+                            <label>Emergency Contact Phone</label>
+                            <input type="tel" name="emergency_phone" value="{{ form_data.get('emergency_contact_phone', '') }}" placeholder="Phone number">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <span class="section-icon">🎓</span>
+                        Academic Information
+                    </h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Programme/Qualification *</label>
+                            <select name="programme" required>
+                                <option value="">Select Programme</option>
+                                <option value="Diploma in Information Technology" {% if form_data.get('programme') == 'Diploma in Information Technology' %}selected{% endif %}>Diploma in Information Technology</option>
+                                <option value="Diploma in Computer Science" {% if form_data.get('programme') == 'Diploma in Computer Science' %}selected{% endif %}>Diploma in Computer Science</option>
+                                <option value="Diploma in Business Management" {% if form_data.get('programme') == 'Diploma in Business Management' %}selected{% endif %}>Diploma in Business Management</option>
+                                <option value="Advanced Diploma in IT" {% if form_data.get('programme') == 'Advanced Diploma in IT' %}selected{% endif %}>Advanced Diploma in IT</option>
+                                <option value="Bachelor of Science in IT" {% if form_data.get('programme') == 'Bachelor of Science in IT' %}selected{% endif %}>Bachelor of Science in IT</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Year of Study *</label>
+                            <select name="year_of_study" required>
+                                <option value="">Select Year</option>
+                                <option value="1" {% if form_data.get('year_of_study') == '1' %}selected{% endif %}>1st Year</option>
+                                <option value="2" {% if form_data.get('year_of_study') == '2' %}selected{% endif %}>2nd Year</option>
+                                <option value="3" {% if form_data.get('year_of_study') == '3' %}selected{% endif %}>3rd Year</option>
+                                <option value="4" {% if form_data.get('year_of_study') == '4' %}selected{% endif %}>4th Year</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Preferred Campus *</label>
+                            <select name="campus" required>
+                                <option value="">Select Campus</option>
+                                <option value="Johannesburg" {% if form_data.get('campus') == 'Johannesburg' %}selected{% endif %}>Johannesburg Campus</option>
+                                <option value="Pretoria" {% if form_data.get('campus') == 'Pretoria' %}selected{% endif %}>Pretoria Campus</option>
+                                <option value="Cape Town" {% if form_data.get('campus') == 'Cape Town' %}selected{% endif %}>Cape Town Campus</option>
+                                <option value="Durban" {% if form_data.get('campus') == 'Durban' %}selected{% endif %}>Durban Campus</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Mode of Study *</label>
+                            <select name="study_mode" required>
+                                <option value="">Select Mode</option>
+                                <option value="Full-time" {% if form_data.get('study_mode') == 'Full-time' %}selected{% endif %}>Full-time</option>
+                                <option value="Part-time" {% if form_data.get('study_mode') == 'Part-time' %}selected{% endif %}>Part-time</option>
+                                <option value="Distance Learning" {% if form_data.get('study_mode') == 'Distance Learning' %}selected{% endif %}>Distance Learning</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <span class="section-icon">🔐</span>
+                        Account Setup
+                    </h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Username *</label>
+                            <input type="text" name="username" value="{{ form_data.get('username', '') }}" placeholder="Choose a username" required>
+                            <small class="field-hint">At least 5 characters</small>
+                        </div>
+                        <div class="form-group">
+                            <label>Password *</label>
+                            <input type="password" id="password" name="password" placeholder="Create a password" required>
+                            <small class="field-hint">Minimum 6 characters</small>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Confirm Password *</label>
+                            <input type="password" id="confirmPassword" name="confirm_password" placeholder="Confirm your password" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Recovery Email *</label>
+                            <input type="email" name="recovery_email" value="{{ form_data.get('recovery_email', '') }}" placeholder="Enter a recovery email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Security Question *</label>
+                        <select name="security_question" required>
+                            <option value="">Select a security question</option>
+                            <option value="What was your first pet's name?" {% if form_data.get('security_question') == "What was your first pet's name?" %}selected{% endif %}>What was your first pet's name?</option>
+                            <option value="What is your mother's maiden name?" {% if form_data.get('security_question') == "What is your mother's maiden name?" %}selected{% endif %}>What is your mother's maiden name?</option>
+                            <option value="What was the name of your first school?" {% if form_data.get('security_question') == 'What was the name of your first school?' %}selected{% endif %}>What was the name of your first school?</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Security Answer *</label>
+                        <input type="text" name="security_answer" value="{{ form_data.get('security_answer', '') }}" placeholder="Your answer" required>
+                    </div>
+                </div>
+                
+                <div class="terms-section">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="terms" required>
+                        <span>I confirm that all information provided is accurate and complete.</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="popia" required>
+                        <span>I consent to the collection and processing of my personal information in accordance with <a href="#">POPIA</a>.</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="terms_conditions" required>
+                        <span>I agree to the <a href="#">Terms and Conditions</a> of FutureTech College.</span>
+                    </label>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="reset" class="btn-secondary">Clear Form</button>
+                    <button type="submit" class="btn-primary">Register Now</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        const passwordInput = document.getElementById('password');
+        const confirmInput = document.getElementById('confirmPassword');
+
+        function updateStrength() {
+            const password = passwordInput.value;
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (password.match(/[a-z]+/)) strength++;
+            if (password.match(/[A-Z]+/)) strength++;
+            if (password.match(/[0-9]+/)) strength++;
+            if (password.match(/[$@#&!]+/)) strength++;
+            let strengthText = 'Weak';
+            let strengthColor = '#e74c3c';
+            if (strength <= 2) {
+                strengthText = 'Weak';
+                strengthColor = '#e74c3c';
+            } else if (strength <= 4) {
+                strengthText = 'Medium';
+                strengthColor = '#f39c12';
+            } else {
+                strengthText = 'Strong';
+                strengthColor = '#27ae60';
+            }
+            let strengthIndicator = document.getElementById('passwordStrength');
+            if (!strengthIndicator) {
+                strengthIndicator = document.createElement('div');
+                strengthIndicator.id = 'passwordStrength';
+                passwordInput.parentNode.appendChild(strengthIndicator);
+            }
+            strengthIndicator.textContent = 'Password strength: ' + strengthText;
+            strengthIndicator.style.color = strengthColor;
+        }
+
+        function validatePasswordMatch() {
+            if (passwordInput.value !== confirmInput.value) {
+                confirmInput.setCustomValidity('Passwords do not match');
+            } else {
+                confirmInput.setCustomValidity('');
+            }
+        }
+
+        passwordInput.addEventListener('input', updateStrength);
+        passwordInput.addEventListener('change', validatePasswordMatch);
+        confirmInput.addEventListener('keyup', validatePasswordMatch);
+    </script>
+</body>
+</html>

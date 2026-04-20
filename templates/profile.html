@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - FutureTech Learner Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <!-- Navigation Bar -->
+    <nav class="dashboard-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">FT</span>
+                <span class="logo-text">FutureTech College</span>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+                <a href="#" class="nav-link">My Courses</a>
+                <a href="#" class="nav-link">Results</a>
+                <a href="#" class="nav-link">Calendar</a>
+                <a href="#" class="nav-link">Support</a>
+            </div>
+            <div class="nav-user">
+                <div class="user-dropdown">
+                    <span class="user-avatar">{{ learner.full_name[0] }}{{ learner.full_name.split()[-1][0] if learner.full_name.split()|length > 1 else '' }}</span>
+                    <span class="user-name">{{ learner.full_name.split()[0] }}</span>
+                    <span class="dropdown-arrow">▼</span>
+                    <div class="dropdown-menu">
+                        <a href="{{ url_for('profile') }}">My Profile</a>
+                        <a href="#">Settings</a>
+                        <a href="{{ url_for('logout') }}">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-avatar">
+                {{ learner.full_name[0] }}{{ learner.full_name.split()[-1][0] if learner.full_name.split()|length > 1 else '' }}
+            </div>
+            <h2>{{ learner.full_name }}</h2>
+            <p>Student Number: {{ learner.student_number }}</p>
+            <p>Status: <span class="status-badge">{{ learner.status }}</span></p>
+        </div>
+        
+        <div class="profile-body">
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Full Name</div>
+                    <div class="info-value">{{ learner.full_name }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Student Number</div>
+                    <div class="info-value">{{ learner.student_number }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">ID Number</div>
+                    <div class="info-value">{{ learner.id_number }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Date of Birth</div>
+                    <div class="info-value">{{ learner.date_of_birth }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Gender</div>
+                    <div class="info-value">{{ learner.gender }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Email Address</div>
+                    <div class="info-value">{{ learner.email }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Contact Number</div>
+                    <div class="info-value">{{ learner.phone }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Alternative Phone</div>
+                    <div class="info-value">{{ learner.alternative_phone or 'Not provided' }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Address</div>
+                    <div class="info-value">{{ learner.address }}, {{ learner.city }}, {{ learner.postal_code or '' }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Emergency Contact</div>
+                    <div class="info-value">{{ learner.emergency_contact_name or 'Not provided' }} - {{ learner.emergency_contact_phone or '' }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Programme</div>
+                    <div class="info-value">{{ learner.programme }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Year of Study</div>
+                    <div class="info-value">{{ learner.year_of_study }}{% if learner.year_of_study == 1 %}st{% elif learner.year_of_study == 2 %}nd{% elif learner.year_of_study == 3 %}rd{% else %}th{% endif %} Year</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Campus</div>
+                    <div class="info-value">{{ learner.campus }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Study Mode</div>
+                    <div class="info-value">{{ learner.study_mode }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Registration Date</div>
+                    <div class="info-value">{{ learner.registration_date }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Status</div>
+                    <div class="info-value">{{ learner.status }}</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center;">
+                <a href="{{ url_for('dashboard') }}" class="btn-secondary">Back to Dashboard</a>
+                <a href="#" class="btn-primary">Edit Profile</a>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="dashboard-footer">
+        <p>&copy; 2026 FutureTech College of Higher Education. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">POPIA Compliance</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Support</a>
+        </div>
+    </footer>
+</body>
+</html>
